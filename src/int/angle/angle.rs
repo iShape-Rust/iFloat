@@ -75,7 +75,11 @@ impl Angle {
     /// Returns `None` for NaN or infinity.
     #[inline]
     pub fn from_radians<T: FloatNumber>(radians: T) -> Option<Self> {
-        let radians = radians.to_f64();
+        Self::from_radians_f64(radians.to_f64())
+    }
+
+    #[inline]
+    pub const fn from_radians_f64(radians: f64) -> Option<Self> {
         if !radians.is_finite() {
             return None;
         }
@@ -299,6 +303,33 @@ pub struct AngleDelta(i32);
 
 impl AngleDelta {
     pub const ZERO: Self = Self(0);
+
+    #[inline]
+    pub const fn from_radians_f64(radians: f64) -> Option<Self> {
+        if !radians.is_finite()
+            || radians < -core::f64::consts::PI
+            || radians >= core::f64::consts::PI
+        {
+            return None;
+        }
+
+        let scaled = radians * (ANGLE_SCALE / TAU);
+        let truncated = scaled as i64;
+        let fraction = scaled - truncated as f64;
+        let rounded = if fraction >= 0.5 {
+            truncated + 1
+        } else if fraction <= -0.5 {
+            truncated - 1
+        } else {
+            truncated
+        };
+
+        if rounded < i32::MIN as i64 || rounded > i32::MAX as i64 {
+            None
+        } else {
+            Some(Self(rounded as i32))
+        }
+    }
 
     #[inline(always)]
     pub const fn from_raw(raw: i32) -> Self {
