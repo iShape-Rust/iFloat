@@ -3,7 +3,7 @@ use crate::int::number::fixed_scale::FixedScale;
 use crate::int::number::int::IntNumber;
 use crate::int::number::uint::UIntNumber;
 use core::fmt::Display;
-use core::ops::{Add, BitAnd, Div, Mul, Neg, Shl, Shr, Sub};
+use core::ops::{Add, AddAssign, BitAnd, Div, Mul, Neg, Shl, Shr, Sub};
 
 pub trait WideIntNumber:
     Copy
@@ -12,6 +12,7 @@ pub trait WideIntNumber:
     + Sync
     + Display
     + Add<Output = Self>
+    + AddAssign
     + BitAnd<Output = Self>
     + Sub<Output = Self>
     + Mul<Output = Self>

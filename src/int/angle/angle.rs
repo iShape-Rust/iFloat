@@ -306,10 +306,7 @@ impl AngleDelta {
 
     #[inline]
     pub const fn from_radians_f64(radians: f64) -> Option<Self> {
-        if !radians.is_finite()
-            || radians < -core::f64::consts::PI
-            || radians >= core::f64::consts::PI
-        {
+        if !radians.is_finite() || radians < -core::f64::consts::PI || radians >= core::f64::consts::PI {
             return None;
         }
 

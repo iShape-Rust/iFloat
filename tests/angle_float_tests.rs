@@ -235,9 +235,8 @@ fn delta_radians_constants_preserve_sign_and_reject_wraparound() {
         AngleDelta::from_radians_f64(-TAU),
         AngleDelta::from_radians_f64(TAU / 2.0 - HALF_UNIT / 2.0),
     ];
-    const MAX: AngleDelta = AngleDelta::from_radians_f64(
-        i32::MAX as f64 * (TAU / (1_u64 << 32) as f64),
-    ).unwrap();
+    const MAX: AngleDelta =
+        AngleDelta::from_radians_f64(i32::MAX as f64 * (TAU / (1_u64 << 32) as f64)).unwrap();
 
     assert_eq!(QUARTER.raw(), 1 << 30);
     assert_eq!(BACKWARD.raw(), -(1 << 30));
