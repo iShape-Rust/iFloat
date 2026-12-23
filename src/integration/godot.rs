@@ -1,0 +1,51 @@
+use crate::{
+    float::{compatible::FloatPointCompatible, point::FloatPoint},
+    int::point::IntPoint,
+};
+
+impl FloatPointCompatible for godot::builtin::Vector2 {
+    type Scalar = f32;
+
+    #[inline(always)]
+    fn from_xy(x: f32, y: f32) -> Self {
+        godot::builtin::Vector2::new(x, y)
+    }
+
+    #[inline(always)]
+    fn x(&self) -> f32 {
+        self.x
+    }
+
+    #[inline(always)]
+    fn y(&self) -> f32 {
+        self.y
+    }
+}
+
+impl From<FloatPoint<f32>> for godot::builtin::Vector2 {
+    #[inline(always)]
+    fn from(point: FloatPoint<f32>) -> Self {
+        godot::builtin::Vector2::new(point.x, point.y)
+    }
+}
+
+impl From<godot::builtin::Vector2> for FloatPoint<f32> {
+    #[inline(always)]
+    fn from(point: godot::builtin::Vector2) -> Self {
+        FloatPoint::new(point.x, point.y)
+    }
+}
+
+impl From<IntPoint> for godot::builtin::Vector2i {
+    #[inline(always)]
+    fn from(point: IntPoint) -> Self {
+        godot::builtin::Vector2i::new(point.x, point.y)
+    }
+}
+
+impl From<godot::builtin::Vector2i> for IntPoint {
+    #[inline(always)]
+    fn from(point: godot::builtin::Vector2i) -> Self {
+        IntPoint::new(point.x, point.y)
+    }
+}

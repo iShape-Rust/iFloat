@@ -14,11 +14,13 @@ categories = ["no-std", "mathematics"]
 default = ["core"]
 core = []
 glam = ["dep:glam", "core"]
+godot = ["dep:godot", "core"]
 serde = ["dep:serde", "core"]
 
 [dependencies]
 serde = { version = "^1.0", default-features = false, features = ["derive"], optional = true }
 glam = { optional = true, version = ">=0.27" }
+godot = { optional = true, version = "*" }
 libm = "^0.2"
 
 [[example]]

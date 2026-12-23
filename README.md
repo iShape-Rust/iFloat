@@ -7,7 +7,7 @@
 - conversion between floating-point and integer coordinate spaces;
 - fixed-scale unit ratios for interpolation;
 - basic triangle predicates;
-- optional `serde` and `glam` integration.
+- optional `serde`, `glam`, and `godot` integration.
 
 The crate is `no_std` and supports `i16`, `i32`, and `i64` coordinate types.
 
@@ -245,6 +245,7 @@ angular tolerance. See the [precision experiment](docs/cordic-precision.md).
 | `core` | yes | Integer and floating-point primitives, adapters, and triangle predicates |
 | `serde` | no | Enables serialization for supported geometry types and also enables `core` |
 | `glam` | no | Adds conversions for `glam::Vec2`, `DVec2`, and `IVec2` and also enables `core` |
+| `godot` | no | Adds conversions for `godot`'s `Vector2` and `Vector2i` and also enables `core` |
 
 
 ## License

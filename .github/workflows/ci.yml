@@ -58,6 +58,8 @@ jobs:
             args: --no-default-features --features core
           - name: glam
             args: --no-default-features --features glam
+          - name: godot
+            args: --no-default-features --features godot
           - name: serde
             args: --no-default-features --features serde
           - name: all
