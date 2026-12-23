@@ -12,12 +12,12 @@ impl FloatPointCompatible for godot::builtin::Vector2 {
     }
 
     #[inline(always)]
-    fn x(&self) -> f32 {
+    fn x(&self) -> Self::Scalar {
         self.x
     }
 
     #[inline(always)]
-    fn y(&self) -> f32 {
+    fn y(&self) -> Self::Scalar {
         self.y
     }
 }
