@@ -4,10 +4,10 @@ use crate::{
 };
 
 impl FloatPointCompatible for godot::builtin::Vector2 {
-    type Scalar = f32;
+    type Scalar = godot::builtin::real;
 
     #[inline(always)]
-    fn from_xy(x: f32, y: f32) -> Self {
+    fn from_xy(x: Self::Scalar, y: Self::Scalar) -> Self {
         godot::builtin::Vector2::new(x, y)
     }
 
@@ -22,14 +22,14 @@ impl FloatPointCompatible for godot::builtin::Vector2 {
     }
 }
 
-impl From<FloatPoint<f32>> for godot::builtin::Vector2 {
+impl From<FloatPoint<godot::builtin::real>> for godot::builtin::Vector2 {
     #[inline(always)]
-    fn from(point: FloatPoint<f32>) -> Self {
+    fn from(point: FloatPoint<godot::builtin::real>) -> Self {
         godot::builtin::Vector2::new(point.x, point.y)
     }
 }
 
-impl From<godot::builtin::Vector2> for FloatPoint<f32> {
+impl From<godot::builtin::Vector2> for FloatPoint<godot::builtin::real> {
     #[inline(always)]
     fn from(point: godot::builtin::Vector2) -> Self {
         FloatPoint::new(point.x, point.y)
