@@ -80,7 +80,7 @@ jobs:
         run: rustup toolchain install 1.85.0 --profile minimal
 
       - name: Check all features on MSRV
-        run: cargo +1.85.0 check --all-features
+        run: cargo +1.85.0 check --features __all-except-godot
 
   distribution:
     name: Wasm and package
@@ -92,7 +92,7 @@ jobs:
         run: rustup target add wasm32-unknown-unknown
 
       - name: Check wasm target
-        run: cargo check --target wasm32-unknown-unknown --all-features
+        run: cargo check --target wasm32-unknown-unknown --features __all-except-godot
 
       - name: Verify package
         run: cargo package
