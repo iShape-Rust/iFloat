@@ -1,6 +1,6 @@
 [package]
 name = "i_float"
-version = "5.0.0"
+version = "5.1.0"
 authors = ["Nail Sharipov <nailxsharipov@gmail.com>"]
 edition = "2024"
 rust-version = "1.85"
@@ -13,6 +13,8 @@ categories = ["no-std", "mathematics"]
 [features]
 default = ["core"]
 core = []
+__all-except-godot = ["glam", "serde"]
+godot = ["dep:godot", "core"]
 glam = ["dep:glam", "core"]
 serde = ["dep:serde", "core"]
 
@@ -20,6 +22,11 @@ serde = ["dep:serde", "core"]
 serde = { version = "^1.0", default-features = false, features = ["derive"], optional = true }
 glam = { optional = true, version = ">=0.27" }
 libm = "^0.2"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+godot = { optional = true, version = ">=0.5" }
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+godot = { optional = true, version = ">=0.5", features = ["experimental-wasm"] }
 
 [[example]]
 name = "cordic_arc_bench"
