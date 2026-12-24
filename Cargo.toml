@@ -13,20 +13,15 @@ categories = ["no-std", "mathematics"]
 [features]
 default = ["core"]
 core = []
-__all-except-godot = ["glam", "serde"]
-godot = ["dep:godot", "core"]
 glam = ["dep:glam", "core"]
+godot = ["dep:godot", "core"]
 serde = ["dep:serde", "core"]
 
 [dependencies]
 serde = { version = "^1.0", default-features = false, features = ["derive"], optional = true }
 glam = { optional = true, version = ">=0.27" }
+godot = { optional = true, version = ">=0.5", default-features = false }
 libm = "^0.2"
-
-[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
-godot = { optional = true, version = ">=0.5" }
-[target.'cfg(target_arch = "wasm32")'.dependencies]
-godot = { optional = true, version = ">=0.5", features = ["experimental-wasm"] }
 
 [[example]]
 name = "cordic_arc_bench"
